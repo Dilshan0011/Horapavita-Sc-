@@ -1,77 +1,87 @@
-🏏 HORAPAVITA SC
-LIVE CRICKET SCOREBOARD
-● LOCAL MODE
-1ST INNINGS
-HORAPAVITA SC
-0/0
-Overs 0.0
-20 overs · Match ready
-
-0.00
-RUN RATE
-0
-LEGAL BALLS
-—
-TARGET
-—
-REQUIRED RR
-🏏 Players
-
-Striker
-Batter 1
-Non-striker
-Batter 2
-Bowler
-Bowler 1
-Extras
-0
-Striker
-Non-striker
-Bowler
-Next over bowler
-UPDATE PLAYERS
-⚡ Update Score
-
-DOT
-+1 RUN
-+2 RUNS
-+3 RUNS
-FOUR
-SIX
-WICKET
-WIDE +1
-NO BALL +1
-BYE
-LEG BYE
-↶ UNDO
-Wide / No Ball add one run and do not count as a legal ball. Bye / Leg Bye count as legal balls. Odd runs rotate strike; strike changes at the end of each over.
-
-🏆 Match Details
-
-Team 1
-Team 2
-Overs (1–50)
-Match / Ground
-SAVE MATCH DETAILS
-START 2ND INNINGS
-FINISH MATCH
-RESET MATCH
-📋 Ball-by-Ball
-
-Match ready. Add the first delivery.
-🧮 Batting Scorecard
-
-Batter	R	B	4s	6s	SR
-🎯 Bowling Figures
-
-Bowler	O	R	W	Eco
-☁️ Firebase Admin Login
-
-Email
-Password
-ADMIN LOGIN
-CREATE ACCOUNT
-Use your Firebase Email/Password account. Cloud save requires admin login.
-
-SAVE TO FIREBASE NOW
-Without login, the scoreboard saves on this device. Firebase cloud sync requires an authenticated user.
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Horapavita SC Cricket Scoreboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071b16;color:#fff;font-family:Arial,sans-serif}
+header{background:linear-gradient(120deg,#063d2b,#126044);text-align:center;padding:24px 10px;border-bottom:3px solid #ffc928}
+h1{color:#ffc928;margin:0;font-size:27px}header p{color:#d5eee2;margin:7px 0 0;letter-spacing:2px}
+main{max-width:720px;margin:18px auto;padding:0 13px 30px}.card{background:#102c23;border:1px solid #28664c;border-radius:16px;padding:17px;margin:14px 0}
+.scorecard{text-align:center;background:linear-gradient(145deg,#126044,#073c2c);padding:23px 14px}.team{font-size:24px;color:#ffc928;font-weight:bold}.score{font-size:68px;font-weight:bold;margin:8px}.overs{font-size:21px;color:#e1eee8}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}.stat{background:#092b21;padding:11px 4px;border-radius:10px}.stat b{display:block;color:#ffc928;font-size:20px}.stat small{font-size:10px;color:#c4d8cf}
+h2{font-size:18px;color:#ffc928;margin:0 0 13px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+button{border:0;border-radius:10px;padding:13px 5px;font-size:15px;font-weight:bold;background:#e9f5ee;color:#063d2b;cursor:pointer;min-height:46px}button:disabled{opacity:.4}.four,.six,.action{background:#ffc928}.wicket{background:#d83b3b;color:#fff}.extra{background:#267bba;color:#fff}.dark{background:#244b3a;color:white;border:1px solid #47735e}.danger{background:#8e2929;color:#fff}
+input{width:100%;padding:12px;margin:5px 0 10px;border-radius:8px;border:1px solid #47735e;background:#071b16;color:#fff;font-size:15px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}label{font-size:12px;color:#b9d0c4}
+button.action{width:100%;margin-top:9px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.info{background:#092b21;border-radius:9px;padding:11px;font-size:13px;color:#d5eee2}.info b{color:#ffc928}.history{max-height:230px;overflow:auto;font-size:13px;line-height:1.8;color:#d5eee2}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:8px 5px;border-bottom:1px solid #28513f}th{color:#ffc928}.scroll{overflow-x:auto}.notice{font-size:12px;line-height:1.5;color:#b9d0c4}.pill{font-size:12px;color:#7dffb4}
+footer{text-align:center;padding:20px;color:#a9c5b6;font-size:12px}
+@media(max-width:430px){.stats{grid-template-columns:repeat(2,1fr)}.fields{grid-template-columns:1fr}.score{font-size:58px}}
+</style></head>
+<body>
+<header><h1>🏏 HORAPAVITA SC</h1><p>LIVE CRICKET SCOREBOARD</p></header>
+<main>
+<div class="pair"><span class="pill" id="sync">● LOCAL MODE</span><span class="pill" id="inn">1ST INNINGS</span></div>
+<section class="card scorecard">
+<div class="team" id="battingTeam">HORAPAVITA SC</div>
+<div class="score"><span id="runs">0</span>/<span id="wkts">0</span></div>
+<div class="overs">Overs <b id="overs">0.0</b></div><p id="targetLine" class="notice">20 overs · Match ready</p>
+<div class="stats"><div class="stat"><b id="rr">0.00</b><small>RUN RATE</small></div><div class="stat"><b id="balls">0</b><small>LEGAL BALLS</small></div><div class="stat"><b id="target">—</b><small>TARGET</small></div><div class="stat"><b id="rrr">—</b><small>REQUIRED RR</small></div></div>
+</section>
+<section class="card"><h2>🏏 Players</h2><div class="pair">
+<div class="info">Striker<br><b id="sv">Batter 1</b></div><div class="info">Non-striker<br><b id="nv">Batter 2</b></div><div class="info">Bowler<br><b id="bv">Bowler 1</b></div><div class="info">Extras<br><b id="ev">0</b></div></div>
+<div class="fields"><div><label>Striker</label><input id="striker" value="Batter 1"></div><div><label>Non-striker</label><input id="non" value="Batter 2"></div><div><label>Bowler</label><input id="bowler" value="Bowler 1"></div><div><label>Next over bowler</label><input id="nextBowler" placeholder="Optional"></div></div>
+<button class="action" onclick="players()">UPDATE PLAYERS</button></section>
+<section class="card"><h2>⚡ Update Score</h2><div class="grid">
+<button onclick="batRuns(0)">DOT</button><button onclick="batRuns(1)">+1 RUN</button><button onclick="batRuns(2)">+2 RUNS</button><button onclick="batRuns(3)">+3 RUNS</button><button class="four" onclick="batRuns(4)">FOUR</button><button class="six" onclick="batRuns(6)">SIX</button><button class="wicket" onclick="wicket()">WICKET</button><button class="extra" onclick="extra('Wide')">WIDE +1</button><button class="extra" onclick="extra('No Ball')">NO BALL +1</button><button class="extra" onclick="extra('Bye')">BYE</button><button class="extra" onclick="extra('Leg Bye')">LEG BYE</button><button class="dark" onclick="undo()">↶ UNDO</button></div>
+<p class="notice">Wide / No Ball add one run and do not count as a legal ball. Bye / Leg Bye count as legal balls. Odd runs rotate strike; strike changes at the end of each over.</p></section>
+<section class="card"><h2>🏆 Match Details</h2><div class="fields"><div><label>Team 1</label><input id="team1" value="HORAPAVITA SC"></div><div><label>Team 2</label><input id="team2" value="OPPONENT"></div><div><label>Overs (1–50)</label><input id="limit" type="number" min="1" max="50" value="20"></div><div><label>Match / Ground</label><input id="title" placeholder="Friendly Match"></div></div>
+<button class="action" onclick="details()">SAVE MATCH DETAILS</button><div class="pair"><button class="dark" onclick="second()">START 2ND INNINGS</button><button class="dark" onclick="finish()">FINISH MATCH</button></div><button class="action danger" onclick="reset()">RESET MATCH</button></section>
+<section class="card"><h2>📋 Ball-by-Ball</h2><div id="history" class="history">Match ready. Add the first delivery.</div></section>
+<section class="card"><h2>🧮 Batting Scorecard</h2><div class="scroll"><table><thead><tr><th>Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr></thead><tbody id="batRows"></tbody></table></div></section>
+<section class="card"><h2>🎯 Bowling Figures</h2><div class="scroll"><table><thead><tr><th>Bowler</th><th>O</th><th>R</th><th>W</th><th>Eco</th></tr></thead><tbody id="bowlRows"></tbody></table></div></section>
+<section class="card"><h2>☁️ Firebase Admin Login</h2><div id="loginBox"><div class="fields"><div><label>Email</label><input id="email" type="email" placeholder="Admin email"></div><div><label>Password</label><input id="password" type="password" placeholder="Password"></div></div><div class="pair"><button class="dark" onclick="login()">ADMIN LOGIN</button><button class="dark" onclick="register()">CREATE ACCOUNT</button></div><p id="authMsg" class="notice">Use your Firebase Email/Password account. Cloud save requires admin login.</p></div><div id="userBox" hidden><p id="userEmail" class="notice"></p><button class="dark" onclick="logout()">SIGN OUT</button></div><button class="action" onclick="saveCloud()">SAVE TO FIREBASE NOW</button><p class="notice">Without login, the scoreboard saves on this device. Firebase cloud sync requires an authenticated user.</p></section>
+</main><footer>© 2026 Horapavita SC · Cricket Live Scoreboard</footer>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,doc,setDoc,onSnapshot}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const config={apiKey:"AIzaSyDVLl488BMVKVqnCxgU-IbvnQO5QdHnYx0",authDomain:"horapavita-sc.firebaseapp.com",projectId:"horapavita-sc",storageBucket:"horapavita-sc.firebasestorage.app",messagingSenderId:"345461690685",appId:"1:345461690685:web:b15c1be28a68153314f554",measurementId:"G-7DTFMXHT1Q"};
+let auth,db,user=null,stop=null;
+const ref=()=>doc(db,"matches","current"),$=id=>document.getElementById(id);
+let s={team1:"HORAPAVITA SC",team2:"OPPONENT",battingTeam:"HORAPAVITA SC",innings:1,limit:20,runs:0,wickets:0,balls:0,extras:0,first:null,status:"Playing",title:"",striker:"Batter 1",non:"Batter 2",bowler:"Bowler 1",bat:{},bowl:{},history:[]},undoStack=[];
+const copy=x=>JSON.parse(JSON.stringify(x)),esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function bat(n){return s.bat[n]??(s.bat[n]={r:0,b:0,f:0,s:0})}function bowl(n){return s.bowl[n]??(s.bowl[n]={r:0,w:0,b:0})}
+function over(b){return Math.floor(b/6)+"."+(b%6)}function swap(){[s.striker,s.non]=[s.non,s.striker]}
+function done(){return s.wickets>=10||s.balls>=s.limit*6||(s.innings===2&&s.first!==null&&s.runs>s.first)}
+function active(){return s.status==="Playing"&&!done()}
+function record(t){s.history.push({t,o:over(s.balls)})}
+function snapshot(){undoStack.push(copy(s));if(undoStack.length>70)undoStack.shift()}
+async function save(){localStorage.setItem("horapavitaSC",JSON.stringify(s));if(user){try{await setDoc(ref(),{score:s,updatedAt:new Date().toISOString()});$("sync").textContent="● FIREBASE SYNCED"}catch(e){$("sync").textContent="● SYNC ERROR";console.error(e)}}}
+function draw(){
+$("battingTeam").textContent=s.battingTeam;$("runs").textContent=s.runs;$("wkts").textContent=s.wickets;$("overs").textContent=over(s.balls);$("balls").textContent=s.balls;$("inn").textContent=s.innings===1?"1ST INNINGS":"2ND INNINGS";
+$("rr").textContent=s.balls?(s.runs/(s.balls/6)).toFixed(2):"0.00";let target=s.innings===2&&s.first!==null?s.first+1:null,left=Math.max(0,s.limit*6-s.balls);$("target").textContent=target??"—";$("rrr").textContent=target===null?"—":left?((Math.max(0,target-s.runs))/(left/6)).toFixed(2):"—";
+$("targetLine").textContent=s.status==="Completed"?"INNINGS COMPLETED":target===null?`${s.title||"Match ready"} · ${s.limit} overs`:`Target ${target} · Need ${Math.max(0,target-s.runs)} from ${left} balls`;
+$("sv").textContent=s.striker;$("nv").textContent=s.non;$("bv").textContent=s.bowler;$("ev").textContent=s.extras;
+$("striker").value=s.striker;$("non").value=s.non;$("bowler").value=s.bowler;$("team1").value=s.team1;$("team2").value=s.team2;$("limit").value=s.limit;$("title").value=s.title;
+$("history").innerHTML=s.history.length?[...s.history].reverse().map(x=>`<div><b>${esc(x.o)}</b> · ${esc(x.t)}</div>`).join(""):"Match ready. Add the first delivery.";
+$("batRows").innerHTML=Object.entries(s.bat).map(([n,x])=>`<tr><td>${esc(n)}</td><td>${x.r}</td><td>${x.b}</td><td>${x.f}</td><td>${x.s}</td><td>${x.b?(100*x.r/x.b).toFixed(1):"0.0"}</td></tr>`).join("")||'<tr><td colspan="6">No batting yet</td></tr>';
+$("bowlRows").innerHTML=Object.entries(s.bowl).map(([n,x])=>`<tr><td>${esc(n)}</td><td>${over(x.b)}</td><td>${x.r}</td><td>${x.w}</td><td>${x.b?(6*x.r/x.b).toFixed(2):"0.00"}</td></tr>`).join("")||'<tr><td colspan="5">No bowling yet</td></tr>';
+document.querySelectorAll(".grid button").forEach(b=>b.disabled=!active());$("sync").textContent=user?"● FIREBASE SYNC ON":"● LOCAL MODE";
+}
+function changed(){if(done())s.status="Completed";draw();save()}
+window.batRuns=n=>{if(!active())return;snapshot();let a=bat(s.striker),b=bowl(s.bowler);s.runs+=n;a.r+=n;a.b++;b.r+=n;b.b++;s.balls++;if(n===4)a.f++;if(n===6)a.s++;record(n?`${n} run(s) · ${s.striker}`:"Dot ball");if(n%2)swap();if(s.balls%6===0){swap();let next=$("nextBowler").value.trim();if(next){s.bowler=next;$("nextBowler").value=""}}changed()};
+window.extra=type=>{if(!active())return;snapshot();let b=bowl(s.bowler);if(type==="Wide"||type==="No Ball"){s.runs++;s.extras++;b.r++;record(`${type} +1 (not a legal ball)`)}else{let n=Number(prompt(`${type} runs?`,"1"));if(!Number.isInteger(n)||n<1||n>6){undoStack.pop();return}s.runs+=n;s.extras+=n;b.b++;s.balls++;record(`${type} ${n}`);if(n%2)swap();if(s.balls%6===0){swap();let next=$("nextBowler").value.trim();if(next){s.bowler=next;$("nextBowler").value=""}}}changed()};
+window.wicket=()=>{if(!active())return;snapshot();let a=bat(s.striker),b=bowl(s.bowler);a.b++;b.b++;b.w++;s.wickets++;s.balls++;record(`WICKET · ${s.striker} dismissed`);let name=prompt("New batter name:","New Batter");if(name?.trim())s.striker=name.trim();if(s.balls%6===0){swap();let next=$("nextBowler").value.trim();if(next){s.bowler=next;$("nextBowler").value=""}}changed()};
+window.undo=()=>{if(!undoStack.length){alert("Nothing to undo.");return}s=undoStack.pop();draw();save()};
+window.players=()=>{s.striker=$("striker").value.trim()||"Batter 1";s.non=$("non").value.trim()||"Batter 2";s.bowler=$("bowler").value.trim()||"Bowler 1";draw();save()};
+window.details=()=>{let a=$("team1").value.trim().toUpperCase(),b=$("team2").value.trim().toUpperCase(),o=Number($("limit").value);if(!a||!b||a===b||!Number.isInteger(o)||o<1||o>50){alert("Enter different team names and 1–50 overs.");return}if((s.runs||s.balls)&&!confirm("Update match details during play?"))return;s.team1=a;s.team2=b;s.limit=o;s.title=$("title").value.trim();s.battingTeam=s.innings===1?a:b;changed()};
+window.second=()=>{if(s.innings===2){alert("Second innings already started.");return}if(!confirm("Start second innings?"))return;s.first=s.runs;s.innings=2;s.battingTeam=s.team2;s.runs=0;s.wickets=0;s.balls=0;s.extras=0;s.status="Playing";s.striker="Batter 1";s.non="Batter 2";s.bowler="Bowler 1";s.bat={};s.bowl={};s.history=[];undoStack=[];changed()};
+window.finish=()=>{if(!confirm("Finish match?"))return;s.status="Completed";draw();save();alert("Match finished.")};
+window.reset=()=>{if(!confirm("Reset the full match?"))return;let a=$("team1").value.trim().toUpperCase()||"HORAPAVITA SC",b=$("team2").value.trim().toUpperCase()||"OPPONENT",o=Number($("limit").value)||20;s={team1:a,team2:b,battingTeam:a,innings:1,limit:o,runs:0,wickets:0,balls:0,extras:0,first:null,status:"Playing",title:$("title").value,striker:"Batter 1",non:"Batter 2",bowler:"Bowler 1",bat:{},bowl:{},history:[]};undoStack=[];changed()};
+window.login=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);$("authMsg").textContent="Signed in."}catch(e){$("authMsg").textContent=e.message}};
+window.register=async()=>{try{await createUserWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);$("authMsg").textContent="Account created."}catch(e){$("authMsg").textContent=e.message}};
+window.logout=()=>signOut(auth);
+window.saveCloud=async()=>{if(!user){alert("Admin login first.");return}await save();alert("Saved to Firebase.")};
+try{let app=initializeApp(config);auth=getAuth(app);db=getFirestore(app);onAuthStateChanged(auth,u=>{user=u;$("loginBox").hidden=!!u;$("userBox").hidden=!u;$("userEmail").textContent=u?`Signed in: ${u.email}`:"";draw();if(u&&!stop)stop=onSnapshot(ref(),snap=>{if(snap.exists()&&snap.data().score){s=snap.data().score;localStorage.setItem("horapavitaSC",JSON.stringify(s));draw()}},console.error);if(!u&&stop){stop();stop=null}})}catch(e){$("authMsg").textContent="Firebase unavailable; local mode is active."}
+try{let old=localStorage.getItem("horapavitaSC");if(old)s={...s,...JSON.parse(old)}}catch(e){}draw();
+</script></body></html>
